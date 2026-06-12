@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="JOLUXO is a premium sandal and lifestyle footwear brand owned by MD MUKEEM."
+    />
+    <title>JOLUXO | Premium Sandals by MD MUKEEM</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap");
+
+      :root {
+        --black: #080806;
+        --ink: #15130f;
+        --charcoal: #242018;
+        --champagne: #f7efe1;
+        --cream: #fffaf0;
+        --warm: #e7d8bf;
+        --gold: #c9a35c;
+        --gold-deep: #8c6429;
+        --muted: #746b5d;
+        --line: rgba(21, 19, 15, 0.12);
+        --white: #ffffff;
+        --shadow: 0 26px 80px rgba(8, 8, 6, 0.16);
+        --radius: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: Inter, Arial, sans-serif;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        padding: 0 6vw;
+        background: rgba(8, 8, 6, 0.92);
+        border-bottom: 1px solid rgba(255, 250, 240, 0.12);
+        color: var(--cream);
+        backdrop-filter: blur(18px);
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+
+      .logo::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        background: var(--gold);
+        transform: rotate(45deg);
+      }
+
+      .nav {
+        display: flex;
+        gap: 30px;
+        color: rgba(255, 250, 240, 0.76);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .nav a:hover {
+        color: var(--gold);
+      }
+
+      .menu {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(255, 250, 240, 0.18);
+        border-radius: 999px;
+        background: transparent;
+      }
+
+      .menu span {
+        display: block;
+        height: 1px;
+        margin: 5px 9px;
+        background: var(--cream);
+      }
+
+      .section {
+        padding: clamp(70px, 9vw, 128px) 6vw;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--gold-deep);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        font-size: clamp(4.6rem, 13vw, 12rem);
+        line-height: 0.88;
+      }
+
+      h2 {
+        max-width: 980px;
+        font-size: clamp(2.4rem, 5.8vw, 5.4rem);
+        line-height: 0.98;
+      }
+
+      h3 {
+        font-size: clamp(1.45rem, 2vw, 2rem);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(360px, 1.15fr);
+        gap: clamp(34px, 6vw, 86px);
+        align-items: center;
+        min-height: calc(100vh - 76px);
+        background:
+          linear-gradient(118deg, rgba(8, 8, 6, 0.96) 0%, rgba(36, 32, 24, 0.9) 48%, rgba(201, 163, 92, 0.18) 100%),
+          radial-gradient(circle at 78% 24%, rgba(201, 163, 92, 0.32), transparent 30%);
+        color: var(--cream);
+      }
+
+      .hero .eyebrow {
+        color: var(--gold);
+      }
+
+      .hero p {
+        max-width: 660px;
+        color: rgba(255, 250, 240, 0.74);
+        font-size: clamp(1.02rem, 1.5vw, 1.24rem);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+      }
+
+      .actions,
+      .buy-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 13px 22px;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn.primary {
+        border-color: var(--gold);
+        background: var(--gold);
+        color: var(--black);
+      }
+
+      .btn.dark {
+        border-color: var(--black);
+        background: var(--black);
+        color: var(--cream);
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: min(74vw, 740px);
+      }
+
+      .hero-visual img {
+        position: absolute;
+        border: 1px solid rgba(255, 250, 240, 0.18);
+        border-radius: var(--radius);
+        box-shadow: 0 34px 90px rgba(0, 0, 0, 0.34);
+        object-fit: cover;
+      }
+
+      .hero-main {
+        inset: 4% 7% 8% 14%;
+        width: 79%;
+        height: 88%;
+      }
+
+      .hero-a {
+        top: 0;
+        left: 0;
+        width: 32%;
+        aspect-ratio: 0.82;
+      }
+
+      .hero-b {
+        right: 0;
+        bottom: 0;
+        width: 38%;
+        aspect-ratio: 0.82;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+        gap: 32px;
+        align-items: end;
+        margin-bottom: 46px;
+      }
+
+      .intro .eyebrow {
+        grid-column: 1 / -1;
+        margin-bottom: -8px;
+      }
+
+      .featured {
+        background: var(--champagne);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .product-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--white);
+        box-shadow: 0 18px 52px rgba(21, 19, 15, 0.09);
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow);
+      }
+
+      .product-image {
+        position: relative;
+        aspect-ratio: 1 / 1.05;
+        overflow: hidden;
+        background: #efe2ce;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(8, 8, 6, 0.86);
+        color: var(--cream);
+        font-size: 0.7rem;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .product-body {
+        padding: 26px;
+      }
+
+      .product-body p {
+        margin-bottom: 18px;
+      }
+
+      .price-box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 18px 0;
+      }
+
+      .price-item {
+        padding: 12px;
+        border: 1px solid rgba(201, 163, 92, 0.32);
+        border-radius: var(--radius);
+        background: #fff8eb;
+      }
+
+      .price-item small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .price-item strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--ink);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.35rem;
+      }
+
+      .text-link {
+        color: var(--gold-deep);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .details-section {
+        background: var(--cream);
+      }
+
+      .detail-block {
+        display: grid;
+        grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1fr);
+        gap: clamp(26px, 5vw, 70px);
+        align-items: start;
+        padding: clamp(28px, 5vw, 54px) 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .detail-block:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .detail-main {
+        position: sticky;
+        top: 98px;
+      }
+
+      .detail-main img {
+        width: 100%;
+        aspect-ratio: 1 / 1.08;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        object-fit: cover;
+      }
+
+      .feature-list {
+        display: grid;
+        gap: 10px;
+        margin: 22px 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .feature-list li {
+        position: relative;
+        padding-left: 22px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .feature-list li::before {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        content: "";
+        border-radius: 999px;
+        background: var(--gold);
+      }
+
+      .product-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .product-gallery figure {
+        margin: 0;
+        overflow: hidden;
+        border-radius: var(--radius);
+        background: #efe2ce;
+      }
+
+      .product-gallery figure:first-child {
+        grid-column: span 2;
+      }
+
+      .product-gallery img {
+        width: 100%;
+        height: 100%;
+        min-height: 260px;
+        object-fit: cover;
+      }
+
+      .about {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.78fr);
+        gap: clamp(30px, 6vw, 86px);
+        align-items: center;
+        background: var(--black);
+        color: var(--cream);
+      }
+
+      .about .eyebrow {
+        color: var(--gold);
+      }
+
+      .about p {
+        color: rgba(255, 250, 240, 0.72);
+      }
+
+      .owner-card {
+        margin-top: 26px;
+        padding: 22px;
+        border: 1px solid rgba(201, 163, 92, 0.28);
+        border-radius: var(--radius);
+        background: rgba(255, 250, 240, 0.06);
+      }
+
+      .about img {
+        width: 100%;
+        aspect-ratio: 0.86;
+        border-radius: var(--radius);
+        box-shadow: 0 34px 90px rgba(0, 0, 0, 0.34);
+        object-fit: cover;
+      }
+
+      .why {
+        background: var(--champagne);
+      }
+
+      .reason-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .reason {
+        min-height: 235px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .reason span {
+        color: var(--gold-deep);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 2rem;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.75fr);
+        gap: clamp(30px, 6vw, 86px);
+        background: var(--cream);
+      }
+
+      .details {
+        display: grid;
+        gap: 12px;
+        margin: 30px 0;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .details a {
+        color: var(--ink);
+        font-weight: 900;
+      }
+
+      form {
+        display: grid;
+        gap: 18px;
+        padding: clamp(24px, 4vw, 42px);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(21, 19, 15, 0.16);
+        border-radius: var(--radius);
+        background: #fffdf8;
+        color: var(--ink);
+        padding: 14px 15px;
+        outline: none;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 4px rgba(201, 163, 92, 0.16);
+      }
+
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .status {
+        display: none;
+        margin: 0;
+        padding: 14px 16px;
+        border: 1px solid rgba(201, 163, 92, 0.36);
+        border-radius: var(--radius);
+        background: #fff8eb;
+        color: var(--gold-deep);
+        font-weight: 800;
+      }
+
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 34px 6vw;
+        background: var(--black);
+        color: var(--cream);
+      }
+
+      .footer p {
+        margin: 0;
+        color: rgba(255, 250, 240, 0.68);
+      }
+
+      @media (max-width: 1080px) {
+        .hero,
+        .intro,
+        .detail-block,
+        .about,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+
+        .detail-main {
+          position: static;
+        }
+
+        .product-grid,
+        .reason-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .header {
+          min-height: 68px;
+          padding: 0 20px;
+        }
+
+        .menu {
+          display: block;
+        }
+
+        .nav {
+          position: absolute;
+          top: 68px;
+          right: 16px;
+          left: 16px;
+          display: none;
+          padding: 12px;
+          border: 1px solid rgba(255, 250, 240, 0.12);
+          border-radius: var(--radius);
+          background: rgba(8, 8, 6, 0.98);
+          box-shadow: var(--shadow);
+        }
+
+        .nav.open {
+          display: grid;
+        }
+
+        .nav a {
+          padding: 12px;
+        }
+
+        .section {
+          padding: 62px 20px;
+        }
+
+        h1 {
+          font-size: clamp(4rem, 22vw, 5.6rem);
+        }
+
+        .hero {
+          min-height: auto;
+        }
+
+        .hero-visual {
+          min-height: 520px;
+        }
+
+        .hero-main {
+          inset: 8% 0 10% 12%;
+          width: 88%;
+        }
+
+        .hero-a {
+          width: 40%;
+        }
+
+        .hero-b {
+          width: 43%;
+        }
+
+        .product-grid,
+        .reason-grid,
+        .price-box,
+        .product-gallery {
+          grid-template-columns: 1fr;
+        }
+
+        .product-gallery figure:first-child {
+          grid-column: span 1;
+        }
+
+        .actions .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="#home">JOLUXO</a>
+      <button class="menu" type="button" aria-label="Toggle navigation" onclick="document.querySelector('.nav').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">MD MUKEEM</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Premium sandals by MD MUKEEM</p>
+          <h1>JOLUXO</h1>
+          <p>
+            A premium sandal brand built for women who want elegant footwear for weddings, festive occasions,
+            celebrations, gifting, and everyday polished styling. JOLUXO combines luxury-inspired presentation,
+            comfortable flat soles, and honest wholesale pricing.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#products">Shop Sandals</a>
+            <a class="btn" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20sandals">Buy on WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-main" src="https://files.catbox.moe/v82lym.jpg" alt="JOLUXO premium sandal lifestyle campaign" />
+          <img class="hero-a" src="https://files.catbox.moe/gwlshc.jpg" alt="JOLUXO white embellished sandal lifestyle image" />
+          <img class="hero-b" src="https://files.catbox.moe/di057o.jpg" alt="JOLUXO ivory embroidered sandal front image" />
+        </div>
+      </section>
+
+      <section class="featured section" id="products">
+        <div class="intro">
+          <p class="eyebrow">Signature products</p>
+          <h2>Premium sandals with clear pricing and direct buying support</h2>
+          <p>
+            Every JOLUXO sandal is presented product-wise. The first image shows the front look, and each product
+            section below includes its own complete image set for better customer confidence.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image">
+              <span class="badge">Premium Pick</span>
+              <img src="https://files.catbox.moe/ochjeh.jpg" alt="Signature White Gem Sandal front image" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <h3>Signature White Gem Sandal</h3>
+              <p>A white embellished sandal with stone work and metallic detail, suitable for weddings, festive outfits, family functions, and premium daily styling.</p>
+              <div class="price-box"><div class="price-item"><small>MRP</small><strong>₹1,499</strong></div><div class="price-item"><small>Wholesale</small><strong>₹599</strong></div></div>
+              <div class="buy-row"><a class="btn dark" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20Signature%20White%20Gem%20Sandal">Buy Now</a><a class="text-link" href="#white-gem">View Images</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <span class="badge">New Arrival</span>
+              <img src="https://files.catbox.moe/di057o.jpg" alt="Ivory Embroidered Kolhapuri front image" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <h3>Ivory Embroidered Kolhapuri</h3>
+              <p>An elegant embroidered sandal with gold accents and a traditional premium feel, ideal for ethnic wear, wedding events, festive looks, and gifting.</p>
+              <div class="price-box"><div class="price-item"><small>MRP</small><strong>₹1,499</strong></div><div class="price-item"><small>Wholesale</small><strong>₹599</strong></div></div>
+              <div class="buy-row"><a class="btn dark" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20Ivory%20Embroidered%20Kolhapuri">Buy Now</a><a class="text-link" href="#ivory">View Images</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <span class="badge">Trending</span>
+              <img src="https://files.catbox.moe/qrjmlu.jpg" alt="Rose Thread Luxe Flat front image" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <h3>Rose Thread Luxe Flat</h3>
+              <p>A rose-toned sandal with colorful woven threadwork, designed for customers who want fashionable comfort with a premium boutique look.</p>
+              <div class="price-box"><div class="price-item"><small>MRP</small><strong>₹1,499</strong></div><div class="price-item"><small>Wholesale</small><strong>₹599</strong></div></div>
+              <div class="buy-row"><a class="btn dark" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20Rose%20Thread%20Luxe%20Flat">Buy Now</a><a class="text-link" href="#rose">View Images</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="details-section section" id="collections">
+        <div class="intro">
+          <p class="eyebrow">Product-wise gallery</p>
+          <h2>Each sandal collection explained with its own image set</h2>
+          <p>
+            The galleries are arranged product by product, so customers can first see the front product image and then
+            review detail, lifestyle, sole, and side images inside the same collection.
+          </p>
+        </div>
+
+        <article class="detail-block" id="white-gem">
+          <div class="detail-main">
+            <img src="https://files.catbox.moe/ochjeh.jpg" alt="Signature White Gem Sandal front image" loading="lazy" />
+          </div>
+          <div>
+            <p class="eyebrow">Premium Pick</p>
+            <h2>Signature White Gem Sandal</h2>
+            <p>
+              This sandal is designed for a clean luxury look. The white base gives it a refined and graceful appearance,
+              while the embellished strap work adds shine for weddings, festive celebrations, evening outings, and
+              traditional outfits. The flat profile keeps it comfortable for long wear.
+            </p>
+            <ul class="feature-list">
+              <li>Best suited for weddings, parties, festive wear, and family functions.</li>
+              <li>Stone embellished strap gives a premium and eye-catching finish.</li>
+              <li>White and metallic color combination pairs well with ethnic and modern outfits.</li>
+              <li>Comfortable flat sole makes it practical for daily and occasion wear.</li>
+            </ul>
+            <div class="price-box"><div class="price-item"><small>MRP</small><strong>₹1,499</strong></div><div class="price-item"><small>Wholesale</small><strong>₹599</strong></div></div>
+            <div class="buy-row"><a class="btn dark" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20Signature%20White%20Gem%20Sandal">Buy on WhatsApp</a><a class="text-link" href="mailto:mukeemmd673@gmail.com?subject=JOLUXO%20White%20Gem%20Sandal%20Order">Email Order</a></div>
+            <div class="product-gallery">
+              <figure><img src="https://files.catbox.moe/ochjeh.jpg" alt="White gem sandal front pair view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/xf2d05.jpg" alt="White gem sandal top angle view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/wn5xoh.jpg" alt="White gem sandal single front view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/q37lnt.jpg" alt="White gem sandal strap detail" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/gwlshc.jpg" alt="White gem sandal lifestyle wearing view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/cz581q.jpg" alt="White gem sandal sole view" loading="lazy" /></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="detail-block" id="ivory">
+          <div class="detail-main">
+            <img src="https://files.catbox.moe/di057o.jpg" alt="Ivory Embroidered Kolhapuri front image" loading="lazy" />
+          </div>
+          <div>
+            <p class="eyebrow">New Arrival</p>
+            <h2>Ivory Embroidered Kolhapuri</h2>
+            <p>
+              This ivory sandal gives a premium ethnic look with embroidery, gold accents, and a graceful handcrafted
+              style. It is a strong choice for wedding functions, festive events, traditional outfits, and customers who
+              prefer a soft elegant sandal with detailed finishing.
+            </p>
+            <ul class="feature-list">
+              <li>Perfect for weddings, festive outfits, cultural events, and gifting.</li>
+              <li>Embroidery and gold tone detail create a high-end traditional appeal.</li>
+              <li>Ivory shade keeps the look soft, clean, and easy to style.</li>
+              <li>Flat sandal comfort makes it suitable for long functions and daily wear.</li>
+            </ul>
+            <div class="price-box"><div class="price-item"><small>MRP</small><strong>₹1,499</strong></div><div class="price-item"><small>Wholesale</small><strong>₹599</strong></div></div>
+            <div class="buy-row"><a class="btn dark" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20Ivory%20Embroidered%20Kolhapuri">Buy on WhatsApp</a><a class="text-link" href="mailto:mukeemmd673@gmail.com?subject=JOLUXO%20Ivory%20Embroidered%20Order">Email Order</a></div>
+            <div class="product-gallery">
+              <figure><img src="https://files.catbox.moe/di057o.jpg" alt="Ivory embroidered sandal front pair view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/y9et90.jpg" alt="Ivory embroidered sandal single view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/op8stg.jpg" alt="Ivory embroidered sandal studio view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/yfi668.jpg" alt="Ivory embroidered sandal lifestyle wearing view" loading="lazy" /></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="detail-block" id="rose">
+          <div class="detail-main">
+            <img src="https://files.catbox.moe/qrjmlu.jpg" alt="Rose Thread Luxe Flat front image" loading="lazy" />
+          </div>
+          <div>
+            <p class="eyebrow">Trending</p>
+            <h2>Rose Thread Luxe Flat</h2>
+            <p>
+              This rose-toned sandal is made for a fashionable boutique look. The colorful woven threadwork makes it
+              attractive for casual styling, festive outings, college wear, daily wear, and modern ethnic outfits. It is
+              stylish, comfortable, and made to stand out without feeling heavy.
+            </p>
+            <ul class="feature-list">
+              <li>Suitable for casual wear, festive outings, travel, college wear, and modern ethnic looks.</li>
+              <li>Colorful threadwork gives the sandal a unique boutique identity.</li>
+              <li>Rose base color creates a soft premium look with strong fashion value.</li>
+              <li>Flat sole and clean finish make it easy to wear for longer hours.</li>
+            </ul>
+            <div class="price-box"><div class="price-item"><small>MRP</small><strong>₹1,499</strong></div><div class="price-item"><small>Wholesale</small><strong>₹599</strong></div></div>
+            <div class="buy-row"><a class="btn dark" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20Rose%20Thread%20Luxe%20Flat">Buy on WhatsApp</a><a class="text-link" href="mailto:mukeemmd673@gmail.com?subject=JOLUXO%20Rose%20Thread%20Order">Email Order</a></div>
+            <div class="product-gallery">
+              <figure><img src="https://files.catbox.moe/qrjmlu.jpg" alt="Rose thread sandal front pair view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/b5h5sg.jpg" alt="Rose thread sandal top angle view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/30wk1w.jpg" alt="Rose thread sandal single front view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/f5ywfn.jpg" alt="Rose thread sandal close detail view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/v82lym.jpg" alt="Rose thread sandal lifestyle campaign view" loading="lazy" /></figure>
+              <figure><img src="https://files.catbox.moe/ytayt8.jpg" alt="Rose thread sandal sole view" loading="lazy" /></figure>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="about section" id="about">
+        <div>
+          <p class="eyebrow">Owner and brand story</p>
+          <h2>JOLUXO is owned by MD MUKEEM and built for future growth.</h2>
+          <p>
+            JOLUXO is a premium sandal brand owned by <strong>MD MUKEEM</strong>. The brand is created with a clear
+            vision: to offer quality footwear that looks stylish, feels comfortable, and gives customers a professional
+            buying experience.
+          </p>
+          <p>
+            MD MUKEEM is building JOLUXO as a growing footwear name for the future. The focus is on attractive product
+            presentation, customer trust, direct communication, and quality sandals that can be worn for weddings,
+            celebrations, festive occasions, and everyday premium styling.
+          </p>
+          <div class="owner-card">
+            <p><strong>Owner:</strong> MD MUKEEM</p>
+            <p><strong>Brand:</strong> JOLUXO</p>
+            <p><strong>Category:</strong> Premium ladies sandals and lifestyle footwear</p>
+          </div>
+        </div>
+        <img src="https://files.catbox.moe/yfi668.jpg" alt="JOLUXO premium sandal lifestyle image" loading="lazy" />
+      </section>
+
+      <section class="why section">
+        <div class="intro">
+          <p class="eyebrow">Why customers choose JOLUXO</p>
+          <h2>A premium sandal experience with quality, pricing, and direct support</h2>
+          <p>JOLUXO is designed to feel trustworthy and professional from first look to final order.</p>
+        </div>
+        <div class="reason-grid">
+          <article class="reason"><span>01</span><h3>Premium Look</h3><p>Elegant sandals with stone work, embroidery, thread detailing, and clean product presentation.</p></article>
+          <article class="reason"><span>02</span><h3>Clear Pricing</h3><p>Every main product shows MRP ₹1,499 and wholesale buying price ₹599.</p></article>
+          <article class="reason"><span>03</span><h3>Occasion Ready</h3><p>Designed for weddings, festive wear, family functions, gifting, and polished daily looks.</p></article>
+          <article class="reason"><span>04</span><h3>Direct Support</h3><p>Customers can contact MD MUKEEM directly by WhatsApp, phone, email, or enquiry form.</p></article>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact">
+        <div>
+          <p class="eyebrow">Contact and order</p>
+          <h2>Buy directly from JOLUXO</h2>
+          <p>
+            For product availability, wholesale orders, size questions, or buying support, contact MD MUKEEM directly.
+            Email orders will open on your device and send to the official JOLUXO email address.
+          </p>
+          <div class="details">
+            <span>Email: <a href="mailto:mukeemmd673@gmail.com">mukeemmd673@gmail.com</a></span>
+            <span>Phone / WhatsApp: <a href="tel:+919711530825">+91 9711530825</a></span>
+            <span>Owner: MD MUKEEM</span>
+            <span>Location: India</span>
+          </div>
+          <div class="actions">
+            <a class="btn dark" href="https://wa.me/919711530825?text=I%20want%20to%20buy%20JOLUXO%20sandals">Buy on WhatsApp</a>
+            <a class="btn" href="mailto:mukeemmd673@gmail.com?subject=JOLUXO%20Sandal%20Order">Send Email</a>
+          </div>
+        </div>
+
+        <form id="contact-form">
+          <label>Name<input name="name" required placeholder="Your name" /></label>
+          <label>Email<input name="email" type="email" required placeholder="you@example.com" /></label>
+          <label>Phone<input name="phone" type="tel" required placeholder="+91 9711530825" /></label>
+          <label>Message<textarea name="message" required placeholder="Tell us which JOLUXO sandal you want to buy"></textarea></label>
+          <button class="btn dark" type="submit">Send Message</button>
+          <p class="status" id="status">Thank you for contacting JOLUXO. Our team will get back to you soon.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="logo" href="#home">JOLUXO</a>
+      <p>Premium sandals by MD MUKEEM.</p>
+      <p><a href="tel:+919711530825">+91 9711530825</a> · <a href="mailto:mukeemmd673@gmail.com">mukeemmd673@gmail.com</a></p>
+    </footer>
+
+    <script>
+      document.querySelectorAll(".nav a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          document.querySelector(".nav").classList.remove("open");
+        });
+      });
+
+      document.getElementById("contact-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var formData = new FormData(event.currentTarget);
+        var contactPayload = {
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: formData.get("phone"),
+          message: formData.get("message"),
+          brand: "JOLUXO",
+          owner: "MD MUKEEM",
+          emailTo: "mukeemmd673@gmail.com",
+          source: "joluxo-website-contact-form",
+          submittedAt: new Date().toISOString()
+        };
+        console.log("Future backend/email payload:", contactPayload);
+        document.getElementById("status").style.display = "block";
+        event.currentTarget.reset();
+      });
+    </script>
+  </body>
+</html>
