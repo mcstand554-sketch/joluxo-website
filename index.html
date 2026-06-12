@@ -15,14 +15,16 @@
         --black: #080806;
         --ink: #15130f;
         --charcoal: #242018;
-        --champagne: #f7efe1;
-        --cream: #fffaf0;
-        --warm: #e7d8bf;
+        --champagne: #efe1c8;
+        --cream: #f6ead6;
+        --cream-soft: #fbf3e4;
+        --cream-deep: #e8d4b5;
+        --warm: #dcc49f;
         --gold: #c9a35c;
         --gold-deep: #8c6429;
         --muted: #746b5d;
         --line: rgba(21, 19, 15, 0.12);
-        --white: #ffffff;
+        --white: #fff8e9;
         --shadow: 0 26px 80px rgba(8, 8, 6, 0.16);
         --radius: 10px;
       }
@@ -37,7 +39,9 @@
 
       body {
         margin: 0;
-        background: var(--cream);
+        background:
+          linear-gradient(180deg, rgba(246, 234, 214, 0.96), rgba(232, 212, 181, 0.7)),
+          var(--cream);
         color: var(--ink);
         font-family: Inter, Arial, sans-serif;
       }
@@ -117,7 +121,7 @@
         display: block;
         height: 1px;
         margin: 5px 9px;
-        background: var(--cream);
+        background: rgba(246, 234, 214, 0.92);
       }
 
       .section {
@@ -164,8 +168,8 @@
         align-items: center;
         min-height: calc(100vh - 76px);
         background:
-          linear-gradient(118deg, rgba(8, 8, 6, 0.96) 0%, rgba(36, 32, 24, 0.9) 48%, rgba(201, 163, 92, 0.18) 100%),
-          radial-gradient(circle at 78% 24%, rgba(201, 163, 92, 0.32), transparent 30%);
+          linear-gradient(118deg, rgba(8, 8, 6, 0.95) 0%, rgba(36, 32, 24, 0.88) 48%, rgba(201, 163, 92, 0.2) 100%),
+          radial-gradient(circle at 78% 24%, rgba(232, 212, 181, 0.34), transparent 30%);
         color: var(--cream);
       }
 
@@ -265,13 +269,46 @@
         margin-bottom: 46px;
       }
 
+      .brand-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        padding: 0 6vw;
+        background: rgba(21, 19, 15, 0.12);
+      }
+
+      .brand-strip article {
+        min-height: 142px;
+        padding: 28px;
+        background: linear-gradient(180deg, #fff4dd, #ead6b5);
+      }
+
+      .brand-strip span {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--gold-deep);
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .brand-strip h3 {
+        font-size: 1.35rem;
+      }
+
+      .brand-strip p {
+        margin-bottom: 0;
+      }
+
       .intro .eyebrow {
         grid-column: 1 / -1;
         margin-bottom: -8px;
       }
 
       .featured {
-        background: var(--champagne);
+        background:
+          linear-gradient(180deg, #efe1c8 0%, #f6ead6 100%);
       }
 
       .product-grid {
@@ -284,7 +321,7 @@
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: var(--white);
+        background: linear-gradient(180deg, #fff6e6, #ecd8b9);
         box-shadow: 0 18px 52px rgba(21, 19, 15, 0.09);
         transition: transform 200ms ease, box-shadow 200ms ease;
       }
@@ -298,7 +335,7 @@
         position: relative;
         aspect-ratio: 1 / 1.05;
         overflow: hidden;
-        background: #efe2ce;
+        background: #dfc5a0;
       }
 
       .product-image img {
@@ -340,7 +377,7 @@
         padding: 12px;
         border: 1px solid rgba(201, 163, 92, 0.32);
         border-radius: var(--radius);
-        background: #fff8eb;
+        background: #f5e4c8;
       }
 
       .price-item small {
@@ -369,7 +406,8 @@
       }
 
       .details-section {
-        background: var(--cream);
+        background:
+          linear-gradient(180deg, #f6ead6 0%, #ead5b4 100%);
       }
 
       .detail-block {
@@ -435,7 +473,7 @@
         margin: 0;
         overflow: hidden;
         border-radius: var(--radius);
-        background: #efe2ce;
+        background: #dfc5a0;
       }
 
       .product-gallery figure:first-child {
@@ -483,7 +521,7 @@
       }
 
       .why {
-        background: var(--champagne);
+        background: linear-gradient(180deg, #ead5b4, #f6ead6);
       }
 
       .reason-grid {
@@ -497,7 +535,7 @@
         padding: 28px;
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.72);
+        background: linear-gradient(180deg, #fff3dc, #ead4b0);
       }
 
       .reason span {
@@ -510,7 +548,8 @@
         display: grid;
         grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.75fr);
         gap: clamp(30px, 6vw, 86px);
-        background: var(--cream);
+        background:
+          linear-gradient(180deg, #f6ead6 0%, #ead5b4 100%);
       }
 
       .details {
@@ -532,7 +571,7 @@
         padding: clamp(24px, 4vw, 42px);
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: var(--white);
+        background: linear-gradient(180deg, #fff4dd, #f0ddbd);
         box-shadow: var(--shadow);
       }
 
@@ -550,7 +589,7 @@
         width: 100%;
         border: 1px solid rgba(21, 19, 15, 0.16);
         border-radius: var(--radius);
-        background: #fffdf8;
+        background: #fff6e8;
         color: var(--ink);
         padding: 14px 15px;
         outline: none;
@@ -573,7 +612,7 @@
         padding: 14px 16px;
         border: 1px solid rgba(201, 163, 92, 0.36);
         border-radius: var(--radius);
-        background: #fff8eb;
+        background: #fff1d6;
         color: var(--gold-deep);
         font-weight: 800;
       }
@@ -609,6 +648,10 @@
 
         .product-grid,
         .reason-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .brand-strip {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
@@ -675,9 +718,14 @@
 
         .product-grid,
         .reason-grid,
+        .brand-strip,
         .price-box,
         .product-gallery {
           grid-template-columns: 1fr;
+        }
+
+        .brand-strip {
+          padding: 0 20px;
         }
 
         .product-gallery figure:first-child {
@@ -725,6 +773,29 @@
           <img class="hero-a" src="https://files.catbox.moe/gwlshc.jpg" alt="JOLUXO white embellished sandal lifestyle image" />
           <img class="hero-b" src="https://files.catbox.moe/di057o.jpg" alt="JOLUXO ivory embroidered sandal front image" />
         </div>
+      </section>
+
+      <section class="brand-strip" aria-label="JOLUXO premium features">
+        <article>
+          <span>01</span>
+          <h3>Wedding Ready</h3>
+          <p>Elegant sandals styled for weddings, festive events, family functions, and premium occasions.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Comfort Fit</h3>
+          <p>Flat sandal profiles selected for practical comfort during long celebrations and daily wear.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Clear Pricing</h3>
+          <p>Every main JOLUXO sandal shows MRP and wholesale pricing clearly for easy buying decisions.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Direct Support</h3>
+          <p>Customers can order directly from MD MUKEEM through WhatsApp, phone, email, or enquiry form.</p>
+        </article>
       </section>
 
       <section class="featured section" id="products">
